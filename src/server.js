@@ -6,9 +6,7 @@ const supabase = require("./config/supabase");
 const complaintRoutes = require("./routes/complaintRoutes");
 
 const app = express();
-
 app.use(express.json());
-app.use("/api/complaints", complaintRoutes);
 
 app.get("/health", (req, res) => {
   res.status(200).json({
@@ -16,6 +14,8 @@ app.get("/health", (req, res) => {
     message: "CampusFix API is running",
   });
 });
+
+app.use("/api/complaints", complaintRoutes);
 
 const PORT = process.env.PORT || 5000;
 
